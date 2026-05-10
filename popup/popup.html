@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Filler</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      width: 360px;
+      min-height: 200px;
+      background: #ffffff;
+      color: #1a1a1a;
+      font-size: 13px;
+    }
+
+    .header {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .header-sub {
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    .settings-link {
+      font-size: 11px;
+      color: #888;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 4px;
+    }
+    .settings-link:hover { color: #333; }
+
+    /* ── States ── */
+    .state { padding: 24px 16px; text-align: center; }
+    .state-icon { font-size: 28px; margin-bottom: 10px; }
+    .state-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .state-sub { font-size: 12px; color: #888; line-height: 1.5; }
+
+    /* ── Detect button ── */
+    .btn-detect {
+      width: calc(100% - 32px);
+      margin: 0 16px 16px;
+      padding: 10px;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-detect:hover { background: #333; }
+    .btn-detect:disabled { background: #ccc; cursor: not-allowed; }
+
+    /* ── Preview list ── */
+    .preview-header {
+      padding: 10px 16px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .answer-list {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 0 16px;
+    }
+
+    .answer-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .answer-item:last-child { border-bottom: none; }
+
+    .q-text {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .q-answer {
+      font-size: 13px;
+      font-weight: 500;
+      color: #111;
+    }
+
+    .q-answer input {
+      width: 100%;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: #111;
+      background: #fafafa;
+      outline: none;
+    }
+    .q-answer input:focus { border-color: #111; background: #fff; }
+
+    /* ── Action bar ── */
+    .action-bar {
+      padding: 12px 16px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-regen {
+      flex: 1;
+      padding: 9px;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #333;
+    }
+    .btn-regen:hover { background: #f5f5f5; }
+
+    .btn-fill {
+      flex: 2;
+      padding: 9px;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-fill:hover { background: #333; }
+
+    /* ── Status ── */
+    .status {
+      padding: 10px 16px;
+      font-size: 12px;
+      text-align: center;
+      color: #666;
+    }
+    .status.success { color: #1a8a5a; font-weight: 500; }
+    .status.error { color: #d93025; }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #ddd;
+      border-top-color: #333;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">Feedback Filler</div>
+    <div class="header-sub" id="form-title">Checking page...</div>
+  </div>
+  <button class="settings-link" id="open-settings">⚙ Settings</button>
+</div>
+
+<div id="main-content">
+  <!-- Filled dynamically by popup.js -->
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* content/overlay.css */
+/* Visual feedback when fields are detected and filled */
+
+.ff-filled {
+  outline: 2px solid #1a8a5a !important;
+  outline-offset: 4px;
+  border-radius: 4px;
+  transition: outline 0.3s ease;
+  animation: ff-pulse 0.4s ease-out;
+}
+
+@keyframes ff-pulse {
+  0%   { outline-color: #34d399; }
+  100% { outline-color: #1a8a5a; }
+}
